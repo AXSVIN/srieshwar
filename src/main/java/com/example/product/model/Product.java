@@ -1,23 +1,36 @@
+
 package com.example.product.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Product {
 
-    int id;
-    String name;
-    String address;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+     Integer id;
 
-    public Product(int id, String name, String address) {
+     String name;
+     String address;
+
+    public Product() {
+
+    }
+
+    public Product(Integer id, String name, String address) {
         this.id = id;
         this.name = name;
         this.address = address;
     }
 
-
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -36,5 +49,6 @@ public class Product {
     public void setAddress(String address) {
         this.address = address;
     }
-
 }
+
+
